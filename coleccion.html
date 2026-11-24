@@ -99,7 +99,7 @@ footer a{color:#d7f1ee}
 <script>
 (function(){
 var L='es';try{L=localStorage.getItem('jg_lang')||''}catch(e){} if(!L) L=(navigator.language||'es').slice(0,2)==='es'?'es':'en';
-var PLAY_JF='https://play.google.com/store/apps/details?id=com.jobwinspain.jolufish';
+var PLAY_JF='https://play.google.com/store/apps/details?id=com.jobwinspain.jolufish';var PLAY_JC='https://play.google.com/store/apps/details?id=com.jobwinspain.joluclaw';
 var ZN={es:['Estanque','Río','Mar abierto','Mar profundo','Arrecife tropical','Antártida','Mundo prehistórico'],en:['Pond','River','Open Sea','Deep Sea','Tropical Reef','Antarctica','Prehistoric World']};
 var ZBG=[['#bfe9e5','#7fc9c2'],['#cfe6d9','#93c3a9'],['#cfe7f8','#8cc4ec'],['#b9c6dd','#7d8fb3'],['#cdf4f2','#87dde0'],['#e2eef5','#a9c9da'],['#dfe8d2','#a9c19a']];
 var TR={es:['Común','Poco común','Raro','Épico','Legendario'],en:['Common','Uncommon','Rare','Epic','Legendary']};
@@ -160,7 +160,7 @@ function openF(f){var bg=ZBG[f.z],d=$('det');d.className='det';
 function openC(i){var d=$('det');d.className='det claw';var cat=CATS.filter(function(c){return c[0]===i.c})[0];
   d.innerHTML='<button class="x" aria-label="Cerrar">×</button><div class="art"><img src="col/jc/'+i.id+'.webp" alt=""></div><div class="db"><div class="dn">'+(i.c==='zoo'?'Z':'#')+pad(i.n,3)+' · '+(i.c==='zoo'?'JoluZoo':T(cat[1],cat[2]))+'</div><h3>'+(L==='es'?i.es:i.en)+'</h3><span class="pill" style="background:'+CR[i.r][2]+'">'+T(CR[i.r][0],CR[i.r][1])+'</span>'+
   '<div class="stats" style="grid-template-columns:1fr 1fr"><div class="st"><b>'+(i.c==='zoo'?T('Jolunicos','Jolunicos'):'JoluClaw')+'</b><span>'+T('Máquina','Machine')+'</span></div><div class="st"><b>+'+i.p+'</b><span>'+T('Puntos','Points')+'</span></div></div>'+
-  '<span class="go soon">'+T('JoluClaw · Próximamente en Google Play','JoluClaw · Coming soon to Google Play')+'</span></div>';show()}
+  '<a class="go" href="'+PLAY_JC+'" target="_blank" rel="noopener">'+T('Atraparlo en JoluClaw','Grab it in JoluClaw')+'</a></div>';show()}
 function show(){$('ov').hidden=false;$('det').querySelector('.x').onclick=hide}
 function hide(){$('ov').hidden=true}
 $('ov').onclick=function(e){if(e.target===$('ov'))hide()};document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
