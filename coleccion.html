@@ -82,7 +82,7 @@ footer a{color:#d7f1ee}
     <p data-es="Todo lo que puedes conseguir en nuestros juegos" data-en="Everything you can collect in our games"></p>
     <div class="gtabs">
       <button class="gtab" data-g="jolufish"><img src="img/jf-icon.webp" alt=""><span>JoluFish<small data-es="382 peces" data-en="382 fish"></small></span></button>
-      <button class="gtab" data-g="joluclaw"><img src="img/jc-icon.webp" alt=""><span>JoluClaw<small data-es="177 premios · 100 animales" data-en="177 prizes · 100 animals"></small></span></button>
+      <button class="gtab" data-g="joluclaw"><img src="img/jc-icon.webp" alt=""><span>JoluClaw<small data-es="216 premios · 30 VIP · 100 animales" data-en="216 prizes · 30 VIP · 100 animals"></small></span></button>
     </div>
   </div>
 </header>
@@ -104,7 +104,7 @@ var ZN={es:['Estanque','Río','Mar abierto','Mar profundo','Arrecife tropical','
 var ZBG=[['#bfe9e5','#7fc9c2'],['#cfe6d9','#93c3a9'],['#cfe7f8','#8cc4ec'],['#b9c6dd','#7d8fb3'],['#cdf4f2','#87dde0'],['#e2eef5','#a9c9da'],['#dfe8d2','#a9c19a']];
 var TR={es:['Común','Poco común','Raro','Épico','Legendario'],en:['Common','Uncommon','Rare','Epic','Legendary']};
 var TC=['#c3cdca','#5fd27c','#4aa3ff','#b57bff','#ffc23d'];
-var CATS=[['peluche','Peluches','Plushies'],['tech','Tecnología','Tech'],['sport','Deporte','Sport'],['joya','Joyas','Jewels'],['avatar','Muñecos','Dolls'],['comida','Comida','Food'],['salon','Salón','Living room'],['ropa','Ropa','Clothes'],['vehiculo','Vehículos','Vehicles']];
+var CATS=[['peluche','Peluches','Plushies'],['tech','Tecnología','Tech'],['sport','Deporte','Sport'],['joya','Joyas','Jewels'],['avatar','Muñecos','Dolls'],['comida','Comida','Food'],['salon','Salón','Living room'],['ropa','Ropa','Clothes'],['vehiculo','Vehículos','Vehicles'],['japon','Japón','Japan'],['mascota','Mascotas','Pets']];
 var CR={n:['Normal','Common','#b9b09c'],e:['Épico','Epic','#9b6bff'],l:['Legendario','Legendary','#ffbe2e'],z:['JoluZoo','JoluZoo','#57cc99']};
 var T=function(es,en){return L==='es'?es:en};
 var JF=null,JC=null,st={g:'jolufish',z:-1,t:-1,q:'',sub:'prem',c:'',r:''};
@@ -121,8 +121,9 @@ function bars(){
     r2.appendChild(chip(T('Todas','All'),st.t<0,function(){st.t=-1;draw()}));
     TR[L].forEach(function(t,i){r2.appendChild(chip(t,st.t===i,function(){st.t=i;draw()},TC[i]))});
   }else{
-    r1.appendChild(chip('🎁 '+T('Premios','Prizes')+' (177)',st.sub==='prem',function(){st.sub='prem';st.c='';st.r='';draw()}));
-    r1.appendChild(chip('🦁 JoluZoo (100)',st.sub==='zoo',function(){st.sub='zoo';draw()}));
+    r1.appendChild(chip('🎁 '+T('Premios','Prizes')+' (216)',st.sub==='prem',function(){st.sub='prem';st.c='';st.r='';draw()}));
+    r1.appendChild(chip('👑 VIP (30)',st.sub==='vip',function(){st.sub='vip';st.c='';st.r='';draw()}));
+    r1.appendChild(chip('🦁 JoluZoo (100)',st.sub==='zoo',function(){st.sub='zoo';st.c='';st.r='';draw()}));
     var s2=document.createElement('input');s2.className='search';s2.placeholder=T('Buscar…','Search…');s2.value=st.q;s2.oninput=function(){st.q=s2.value;grid()};r2.appendChild(s2);
     if(st.sub==='prem'){
       r1.appendChild(chip(T('Todas','All'),!st.c,function(){st.c='';draw()}));
@@ -141,10 +142,10 @@ function grid(){
       b.innerHTML='<div class="art" style="background:linear-gradient(160deg,'+bg[0]+','+bg[1]+')"><img loading="lazy" src="col/jf/'+pad(f.n,3)+'.webp" alt=""></div><span class="num">#'+pad(f.n,3)+'</span><div class="nm">'+(L==='es'?f.es:f.en)+'</div><div class="rb" style="background:'+TC[f.t]+'"></div>';
       b.onclick=function(){openF(f)};g.appendChild(b)});
   }else{
-    var src=JC.filter(function(i){return st.sub==='zoo'?i.c==='zoo':i.c!=='zoo'});tot=src.length;
+    var src=JC.filter(function(i){return st.sub==='zoo'?i.c==='zoo':st.sub==='vip'?i.c==='vip':i.c!=='zoo'&&i.c!=='vip'});tot=src.length;
     list=src.filter(function(i){return (!st.c||i.c===st.c)&&(!st.r||i.r===st.r)&&(!q||norm(i.es+' '+i.en).indexOf(q)>=0)});
     list.forEach(function(i){var b=document.createElement('button');b.className='card claw'+(i.r==='l'?' leg':'');
-      b.innerHTML='<div class="art"><img loading="lazy" src="col/jc/'+i.id+'.webp" alt=""></div><span class="num">'+(i.c==='zoo'?'Z':'#')+pad(i.n,3)+'</span><div class="nm">'+(L==='es'?i.es:i.en)+'</div><div class="rb" style="background:'+CR[i.r][2]+'"></div>';
+      b.innerHTML='<div class="art"><img loading="lazy" src="col/jc/'+i.id+'.webp" alt=""></div><span class="num">'+(i.c==='zoo'?'Z':i.c==='vip'?'V':'#')+pad(i.n,3)+'</span><div class="nm">'+(L==='es'?i.es:i.en)+'</div><div class="rb" style="background:'+CR[i.r][2]+'"></div>';
       b.onclick=function(){openC(i)};g.appendChild(b)});
   }
   $('count').textContent=T('Mostrando ','Showing ')+list.length+T(' de ',' of ')+tot;
@@ -158,8 +159,8 @@ function openF(f){var bg=ZBG[f.z],d=$('det');d.className='det';
   (f.fe?'<div class="fact"><b>'+T('¿Sabías que…?','Did you know?')+'</b>'+(L==='es'?f.fe:f.fn)+'</div>':'')+
   '<a class="go" href="'+PLAY_JF+'" target="_blank" rel="noopener">'+T('Pescarlo en JoluFish','Catch it in JoluFish')+'</a></div>';show()}
 function openC(i){var d=$('det');d.className='det claw';var cat=CATS.filter(function(c){return c[0]===i.c})[0];
-  d.innerHTML='<button class="x" aria-label="Cerrar">×</button><div class="art"><img src="col/jc/'+i.id+'.webp" alt=""></div><div class="db"><div class="dn">'+(i.c==='zoo'?'Z':'#')+pad(i.n,3)+' · '+(i.c==='zoo'?'JoluZoo':T(cat[1],cat[2]))+'</div><h3>'+(L==='es'?i.es:i.en)+'</h3><span class="pill" style="background:'+CR[i.r][2]+'">'+T(CR[i.r][0],CR[i.r][1])+'</span>'+
-  '<div class="stats" style="grid-template-columns:1fr 1fr"><div class="st"><b>'+(i.c==='zoo'?T('Jolunicos','Jolunicos'):'JoluClaw')+'</b><span>'+T('Máquina','Machine')+'</span></div><div class="st"><b>+'+i.p+'</b><span>'+T('Puntos','Points')+'</span></div></div>'+
+  d.innerHTML='<button class="x" aria-label="Cerrar">×</button><div class="art"><img src="col/jc/'+i.id+'.webp" alt=""></div><div class="db"><div class="dn">'+(i.c==='zoo'?'Z':i.c==='vip'?'V':'#')+pad(i.n,3)+' · '+(i.c==='zoo'?'JoluZoo':i.c==='vip'?'VIP':T(cat[1],cat[2]))+'</div><h3>'+(L==='es'?i.es:i.en)+'</h3><span class="pill" style="background:'+CR[i.r][2]+'">'+T(CR[i.r][0],CR[i.r][1])+'</span>'+
+  '<div class="stats" style="grid-template-columns:1fr 1fr"><div class="st"><b>'+(i.c==='zoo'?T('Jolunicos','Jolunicos'):i.c==='vip'?'JoluClaw VIP':'JoluClaw')+'</b><span>'+T('Máquina','Machine')+'</span></div><div class="st"><b>+'+i.p+'</b><span>'+T('Puntos','Points')+'</span></div></div>'+
   '<a class="go" href="'+PLAY_JC+'" target="_blank" rel="noopener">'+T('Atraparlo en JoluClaw','Grab it in JoluClaw')+'</a></div>';show()}
 function show(){$('ov').hidden=false;$('det').querySelector('.x').onclick=hide}
 function hide(){$('ov').hidden=true}
